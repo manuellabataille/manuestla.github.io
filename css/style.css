@@ -1,0 +1,519 @@
+/* Commande 5 : les éléments se lisent de haut en bas.
+   Les colonnes et le smartphone seront travaillés ensuite. */
+
+/* 1. Polices : le chemin part du dossier css. */
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("../fonts/cormorant-garamond.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("../fonts/dm-sans-italic.ttf") format("truetype");
+  font-weight: normal;
+  font-style: italic;
+}
+
+/* 2. Réglages de départ */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: #fffdf3;
+  color: #29201f;
+  font-family: Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+/* 3. Largeur maximale du contenu, avec des marges intérieures */
+.conteneur {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* 4. Textes et titres */
+h1, h2, h3 {
+  font-family: "Cormorant Garamond", Arial, sans-serif;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 48px;
+  margin: 0 0 16px;
+}
+
+h2 {
+  font-size: 32px;
+  color: #6e1e3b;
+  margin: 0 0 24px;
+}
+
+h3 {
+  font-size: 26px;
+  margin: 0 0 16px;
+}
+
+h4 {
+  font-size: 18px;
+  margin: 24px 0 8px;
+}
+
+p {
+  margin: 0 0 16px;
+  max-width: 760px;
+}
+
+ul {
+  padding-left: 24px;
+  margin: 0 0 24px;
+}
+
+li {
+  margin-bottom: 8px;
+}
+
+.metier {
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+/* 5. Espaces entre les parties, sans mise en colonnes */
+.entete {
+  background-color: #6e1e3b;
+  color: #ffffff;
+  padding: 24px 0;
+}
+
+.identite {
+  font-size: 22px;
+  margin: 16px 0;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.section {
+  padding-top: 48px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid #6e1e3b;
+}
+
+.projet {
+  margin-bottom: 48px;
+}
+
+.projet-texte {
+  max-width: 760px;
+}
+
+.pied-page {
+  background-color: #6e1e3b;
+  color: #ffffff;
+  padding: 24px 0;
+}
+
+/* 6. Images : proportions conservées, aucun agrandissement forcé */
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 16px;
+}
+
+/* Les largeurs d’affichage des images sont indiquées dans le HTML. */
+
+.icone-outil {
+  width: 56px;
+}
+
+/* 7. Liens et bouton du cours 2 */
+a {
+  color: #6e1e3b;
+  text-decoration: underline;
+}
+
+a:hover {
+  text-decoration: none;
+}
+
+.entete a, .pied-page a {
+  color: #ffffff;
+}
+
+.bouton {
+  display: inline-block;
+  background-color: #6e1e3b;
+  color: #fffdf3;
+  padding: 12px 20px;
+  text-decoration: none;
+}
+
+.bouton:hover {
+  text-decoration: underline;
+}
+
+/* Repères visibles pour les contenus absents de la remise. */
+.a-completer {
+  border-left: 3px solid #6e1e3b;
+  padding-left: 12px;
+  font-style: italic;
+}
+
+.metier { font-family: "DM Sans", Arial, sans-serif; font-style: italic; }
+/* ==========================================================
+   8. FLEXBOX  (partie ajoutée : les colonnes)
+   ========================================================== */
+
+/* 8.1 HEADER : logo + nom à gauche, menu à droite.
+   Parent = .entete .conteneur    Enfants = lien du logo, .identite, nav */
+.entete .conteneur {
+  display: flex;
+  flex-wrap: wrap;                 /* si la place manque, le menu passe à la ligne */
+  align-items: center;             /* centrés verticalement */
+  gap: 12px 16px;
+}
+
+.entete img {
+  width: 60px;                     /* le CSS gagne sur width="100" du HTML */
+  margin-bottom: 0;
+}
+
+.identite {
+  margin: 0 auto 0 0;              /* auto à droite = pousse le menu à droite */
+}
+
+/* 8.2 MENU : les 4 liens sur une ligne.
+   Parent = nav ul    Enfants = les li */
+nav ul {
+  display: flex;
+  gap: 24px;
+}
+
+nav li {
+  margin-bottom: 0;
+}
+
+/* 8.3 PROJETS : titre en haut, puis images à gauche / texte à droite.
+   Parent = .projet (flex-wrap : le titre prend une ligne entière,
+   images + texte se partagent la ligne du dessous) */
+.projet {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.projet h3 {
+  flex: 0 0 100%;                  /* le titre occupe toute la largeur */
+}
+
+/* Colonne des images : elle est elle-même un flex (flex dans un flex) */
+.projet-images {
+  flex: 0 0 56%;
+  display: flex;
+  flex-wrap: wrap;                 /* la grande image, puis les 2 petites dessous */
+  gap: 16px;
+}
+
+.projet-images img {
+  margin-bottom: 0;
+  min-width: 0;
+}
+
+.visuel-principal {
+  flex: 0 0 100%;                  /* la grande image prend toute la largeur */
+}
+
+.detail {
+  flex: 1;                         /* les 2 petites se partagent la ligne */
+}
+
+/* Colonne du texte */
+.projet-texte {
+  flex: 0 0 38%;
+}
+
+/* Le 2e projet est inversé : texte à gauche, images à droite */
+.projet:nth-of-type(2) {
+  flex-direction: row-reverse;
+}
+
+.projet:nth-of-type(2) h3 {
+  padding-left: 44%;               /* le titre s'aligne sur la colonne des images */
+}
+
+/* 8.4 FOOTER : texte à gauche, lien à droite */
+.pied-page .conteneur {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.pied-page p {
+  margin: 0;
+}
+
+
+/* ==========================================================
+   9. HABILLAGE SELON LA MAQUETTE (couleurs, polices, bandes)
+   Couleurs relevées sur ta maquette :
+   crème #f7f6d8 / vert anis #c9d863 / bordeaux #811839
+   ========================================================== */
+
+/* DM Sans en poids variable (light, regular...) : même fichier,
+   mais on déclare l'étendue des graisses pour pouvoir utiliser 300 */
+@font-face {
+  font-family: "DM Sans Variable";
+  src: url("../fonts/dm-sans-italic.ttf") format("truetype");
+  font-weight: 100 1000;
+  font-style: italic;
+}
+
+body {
+  background-color: #f7f6d8;
+  color: #3b1a26;
+}
+
+/* Titres de section : DM Sans fin et penché, bordeaux */
+h2, .projet h3 {
+  font-family: "DM Sans Variable", Arial, sans-serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 48px;
+  color: #811839;
+}
+
+h3 {
+  color: #811839;
+}
+
+.section {
+  border-bottom: 1px solid #8f8971;
+}
+
+/* Header clair avec un trait dessous */
+.entete {
+  background-color: #f7f6d8;
+  color: #811839;
+  border-bottom: 1px solid #8f8971;
+}
+
+.entete a {
+  color: #811839;
+  text-decoration: none;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 19px;
+}
+
+.identite {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 24px;
+}
+
+/* Bandeau d'accueil : grand nom + métier sur bande verte */
+#a-propos h1 {
+  font-size: 96px;
+  line-height: 0.95;
+  max-width: 560px;
+  color: #811839;
+}
+
+.metier {
+  display: inline-block;
+  background-color: #c9d863;
+  padding: 8px 24px;
+  font-size: 26px;
+}
+
+/* Étiquettes (Contexte, Objectif...) : petites et penchées */
+h4 {
+  font-family: "DM Sans Variable", Arial, sans-serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 14px;
+  color: #811839;
+  margin: 20px 0 0;
+}
+
+.projet-texte p {
+  margin-bottom: 4px;
+}
+
+/* Ligne « Outils » sous chaque projet */
+#projets > p {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 16px;
+  border-top: 1px solid #811839;
+  padding-top: 8px;
+  margin-bottom: 48px;
+}
+
+/* 2e projet : bande bordeaux sur toute la largeur de l'écran.*/
+.projet:nth-of-type(2) {
+  background-color: #811839;
+  box-shadow: 0 0 0 100vmax #811839;
+  clip-path: inset(0 -100vmax);
+  color: #f7f6d8;
+  padding: 32px 0;                 /* de l'air en haut et en bas de la bande */
+  margin-top: 48px;
+  margin-bottom: 16px;
+}
+
+.projet:nth-of-type(2) h3 {
+  color: #f4a3c4;                  /* rose de la maquette */
+}
+
+.projet:nth-of-type(2) h4 {
+  color: #c9d863;
+}
+
+/* Compétences : listes simples avec un trait vertical */
+#competences ul {
+  list-style: none;
+  border-left: 1px solid #8f8971;
+  padding-left: 16px;
+}
+
+#competences li {
+  margin-bottom: 4px;
+}
+
+/* Contact : bande verte pleine largeur + grand logo à gauche.
+   Le logo est une image de fond : pas de positionnement absolu. */
+#contact {
+  padding-left: 320px;             /* laisse la place au logo à gauche */
+  min-height: 330px;
+  background-color: #c9d863;
+  background-image: url("../images/logo.svg");
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: 260px auto;
+  box-shadow: 0 0 0 100vmax #c9d863;
+  clip-path: inset(0 -100vmax);
+  border-bottom: none;
+}
+
+#contact p {
+  font-weight: bold;
+  font-size: 22px;
+  color: #811839;
+  overflow-wrap: anywhere;         /* l'adresse e-mail peut passer à la ligne si besoin */
+}
+
+/* Footer bordeaux comme la maquette */
+.pied-page {
+  background-color: #811839;
+}
+
+
+/* ==========================================================
+   11. RESPONSIVE SMARTPHONE (contrôle à 390 px)
+   Ce bloc reste TOUT À LA FIN du fichier. On n'y écrit que
+   ce qui change : le flex passe de la ligne (row) à la colonne.
+   ========================================================== */
+@media (max-width: 600px) {
+
+  /* Texte courant : 16 px minimum */
+  body {
+    font-size: 16px;
+  }
+
+  /* Header : logo + nom sur la 1re ligne, menu en dessous */
+  .entete .conteneur {
+    flex-wrap: wrap;
+    row-gap: 12px;
+  }
+
+  .entete img {
+    width: 48px;
+  }
+
+  nav {
+    flex: 0 0 100%;                /* le menu prend toute la 2e ligne */
+  }
+
+  nav ul {
+    flex-wrap: wrap;
+    gap: 4px 20px;
+  }
+
+  nav a {
+    display: inline-block;
+    padding: 8px 0;                /* zone de toucher plus grande */
+  }
+
+  /* Titres plus petits */
+  #a-propos h1 {
+    font-size: 56px;
+  }
+
+  .metier {
+    font-size: 20px;
+    padding: 6px 16px;
+  }
+
+  h2,
+  .projet h3 {
+    font-size: 32px;
+  }
+
+  /* Projets : une seule colonne, dans l'ordre titre > images > texte */
+  .projet,
+  .projet:nth-of-type(2) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .projet h3 {
+    flex: none;
+  }
+
+  .projet:nth-of-type(2) h3 {
+    padding-left: 0;
+  }
+
+  .projet-images,
+  .projet-texte {
+    flex: none;
+    width: 100%;
+  }
+
+  h4 {
+    font-size: 16px;
+  }
+
+  #projets > p {
+    max-width: none;
+  }
+
+  /* Contact : le logo passe au-dessus du texte */
+  #contact {
+    padding-left: 0;
+    padding-top: 200px;
+    min-height: 0;
+    background-position: left top;
+    background-size: 150px auto;
+  }
+
+  #contact p {
+    font-size: 18px;
+  }
+
+  /* Footer : texte puis lien, empilés */
+  .pied-page .conteneur {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
